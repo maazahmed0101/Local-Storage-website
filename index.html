@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 350px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    background: #2575fc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background: #6a11cb;
+  }
+
+  #message {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    color: green;
+  }
+
+  .toggle {
+    text-align: center;
+    margin-top: 12px;
+    cursor: pointer;
+    color: #2575fc;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="signupForm">
+  <h2>Signup</h2>
+  <input type="text" id="signupName" placeholder="Name">
+  <input type="email" id="signupEmail" placeholder="Email">
+  <input type="password" id="signupPassword" placeholder="Password">
+  <button onclick="signup()">Signup</button>
+  <div class="toggle" onclick="showLogin()">Already have an account? Login</div>
+  <h3 id="message"></h3>
+</div>
+
+<div class="container" id="loginForm" style="display:none;">
+  <h2>Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <div class="toggle" onclick="showSignup()">Don't have an account? Signup</div>
+  <h3 id="messageLogin"></h3>
+</div>
+
+<script>
+function signup(){
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value.trim();
+
+  if(!name || !email || !password){
+    document.getElementById("message").innerText = "Please fill all fields!";
+    document.getElementById("message").style.color = "red";
+    return;
+  }
+
+  if(localStorage.getItem(email)){
+    document.getElementById("message").innerText = "Email already registered!";
+    document.getElementById("message").style.color = "red";
+    return;
+  }
+
+  const user = { name, email, password };
+  localStorage.setItem(email, JSON.stringify(user));
+
+  document.getElementById("message").innerText = "Signup Successful!";
+  document.getElementById("message").style.color = "green";
+
+  // Clear inputs
+  document.getElementById("signupName").value = "";
+  document.getElementById("signupEmail").value = "";
+  document.getElementById("signupPassword").value = "";
+}
+
+function login(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+
+  const user = JSON.parse(localStorage.getItem(email));
+
+  if(user && user.password === password){
+    document.getElementById("messageLogin").innerText = `Welcome ${user.name}! Login Successful.`;
+    document.getElementById("messageLogin").style.color = "green";
+  } else {
+    document.getElementById("messageLogin").innerText = "Invalid Email or Password!";
+    document.getElementById("messageLogin").style.color = "red";
+  }
+}
+
+// Toggle forms
+function showLogin(){
+  document.getElementById("signupForm").style.display = "none";
+  document.getElementById("loginForm").style.display = "block";
+  document.getElementById("message").innerText = "";
+}
+
+function showSignup(){
+  document.getElementById("signupForm").style.display = "block";
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("messageLogin").innerText = "";
+}
+</script>
+
+</body>
+</html>
